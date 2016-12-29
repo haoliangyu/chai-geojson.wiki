@@ -1,4 +1,6 @@
-This is a list of assertion syntax to implement.
+This is a list of APIs to implement.
+
+**ONLY** checked APIs are implemented. All the others are just planed and subject to change.
 
 ## Type Assertion
 
