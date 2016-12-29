@@ -4,7 +4,7 @@ This is a list of APIs to implement.
 
 ## Type Assertion
 
-* [x] **.a(type)**
+* [x] **.a(type)** (v0.1.0)
 
 * @Param *{String}* type 
 
