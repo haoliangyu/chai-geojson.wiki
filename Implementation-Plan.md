@@ -6,7 +6,7 @@ This is a list of assertion syntax to implement.
 
 * @Param *{String}* type 
 
-The `a` assertion can be used to assert a geojson object’s type and validate its geometry cooridnates.
+The `a` assertion can be used to assert a geojson object’s type and validate its geometry coordinates.
 
 ``` javascript
 expect(geojson).to.be.a('FeatureCollection');
