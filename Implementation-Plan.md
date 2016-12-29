@@ -2,11 +2,11 @@ This is a list of assertion syntax to implement.
 
 ## Type Assertion
 
-* [ ] **.a(type)**
+* [x] **.a(type)**
 
 * @Param *{String}* type 
 
-The `a` assertion can be used to assert a geojson object’s type.
+The `a` assertion can be used to assert a geojson object’s type and validate its geometry cooridnates.
 
 ``` javascript
 expect(geojson).to.be.a('FeatureCollection');
