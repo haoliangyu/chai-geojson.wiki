@@ -22,98 +22,90 @@ expect(geojson).not.to.be.a('Point');
 
 * @param *{GeoJSON}* polygon feature/geometry
 
-Sets the `geomArea` flag later used as a chain precursor to a value comparison for the spatial area.
+Sets the `geomArea` flag later used as a chain precursor to a value comparison for the spatial area in square meters.
 
 ``` javascript
 expect(geojson).to.have.area.equal(500);
-expect(geojson).to.have.area.above(250, 'm');
+expect(geojson).to.have.area.above(250);
 ```
 
-* [ ] **.areaOf(value, unit, precision)**
+* [ ] **.areaOf(value, precision)**
 
 * @param *{Number}* value expected area value
-* @param *{String}* [unit='m'] area unit. Default to be `m` (meter) and could be `km` / `ft`.
-* @param *{Number}* [precision=0.01] comparison precision. Default to be 0.01.
+* @param *{Number}* [precision=0] difference tolerance in percentage of the geometry area
 
 Asserts that the area of polygon feature/geometry has the expected value.
 
 ``` javascript
-expect(geojson).to.have.area.equal(500);
-expect(geojson).to.have.area.above(250, 'm');
+expect(geojson).to.have.areaOf(250, 0.05);
 ```
 
 * [ ] **.length**
 
 * @param *{GeoJSON}* linestring feature/geometry
 
-Sets the `geomLength` flag later used as a chain precursor to a value comparison for the spatial length.
+Sets the `geomLength` flag later used as a chain precursor to a value comparison for the spatial length in meters.
 
 ``` javascript
-expect(geojson).to.have.length.equal(500, 'km');
-expect(geojson).to.have.length.above(250, 'm');
+expect(geojson).to.have.length.equal(500);
+expect(geojson).to.have.length.above(250);
 ```
 
-* [ ] **.lengthOf(value, unit, precision)**
+* [ ] **.lengthOf(value, precision)**
 
 * @param *{Number}* value expected length value
-* @param *{String}* [unit='m'] area unit. Default to be `m` (meter) and could be `km` / `ft`.
-* @param *{Number}* [precision=0.01] comparison precision. Default to be 0.01.
+* @param *{Number}* [precision=0] difference tolerance in percentage of the geometry length
 
 Asserts that the length of linestring feature/geometry has the expected value.
 
 ``` javascript
-expect(geojson).to.have.length.equal(500);
-expect(geojson).to.have.length.above(250, 'm');
+expect(geojson).to.have.lengthOf(250, 0.01);
 ```
 
-* [ ] **.equal(value, unit, precision)**
+* [ ] **.equal(value, precision)**
 
-* @param *{Number}* value expected value
-* @param *{String}* [unit='m'] area unit. Default to be `m` (meter) and could be `km` / `ft`.
-* @param *{Number}* [precision=0.01] comparison precision. Default to be 0.01.
+* @param *{Number}* value expected value in meters for length or in square meters for square meters
+* @param *{Number}* [precision=0] difference tolerance in percentage of the expected value
 
 The `equal` assertion can be used to assert whether the `geomLength` or `geomArea` of a geojson feature/geometry is equal to the expected value.
 
 ``` javascript
 expect(geojson).to.have.area.equal(500);
-expect(geojson).to.have.length.equal(250, 'm');
+expect(geojson).to.have.length.equal(250, 0.05);
 ```
 
-* [ ] **.above(value, unit)**
+* [ ] **.above(value)**
 
-* @param *{Number}* value expected value
-* @param *{String}* [unit='m'] area unit. Default to be `m` (meter) and could be `km` / `ft`.
+* @param *{Number}* value expected value in meters for length or in square meter for area
 
 The `above` assertion can be used to assert whether the `geomLength` or `geomArea` of a geojson feature/geometry is above the given value.
 
 ``` javascript
 expect(geojson).to.have.area.above(500);
-expect(geojson).to.have.length.above(250, 'm');
+expect(geojson).to.have.length.above(250);
 ```
 
-* [ ] **.below(value, unit)**
+* [ ] **.below(value)**
 
-* @param *{Number}* value expected value
-* @param *{String}* [unit='m'] area unit. Default to be `m` (meter) and could be `km` / `ft`.
+* @param *{Number}* value expected value in meters for length or in square meters for area
 
 The `above` assertion can be used to assert whether the `geomLength` or `geomArea` of a geojson feature/geometry is below the given value.
 
 ``` javascript
 expect(geojson).to.have.area.below(500);
-expect(geojson).to.have.length.below(250, 'm');
+expect(geojson).to.have.length.below(250);
 ```
 
-* [ ] **.within(start, finish, unit)**
+* [ ] **.within(lower, upper)**
 
-* @param *{Number}* start
-* @param *{Number}* finish
-* @param *{String}* [unit='m'] area unit. Default to be `m` (meter) and could be `km` / `ft`.
+* @param *{Number}* lower  expected lower bound of input value
+* @param *{Number}* upper  expected upper bound of input value
 
 The `within` assertion can be used to assert whether the `geomLength` or `geomArea` of a geojson feature/geometry is within the given range.
 
 ``` javascript
 expect(geojson).to.have.area.within(500, 800);
-expect(geojson).to.have.length.within(250, 300, 'm');
+expect(geojson).to.have.length.within(250, 300);
 ```
 
 ## Spatial Relationship
